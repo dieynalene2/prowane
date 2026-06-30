@@ -1,0 +1,109 @@
+<?php
+
+// function calculerFrais( int $montant){
+//     if($montant<= 10000) return 200;
+//     else if($montant<= 100000) return 500;
+//     $frais = $montant * 0.01;
+//     if($frais >5000) return 5000;
+//     return (int) $frais;
+// }
+
+
+// // Test avec plusieurs montants
+// echo calculerFrais(5000) . " CFA\n";   // 200
+// echo calculerFrais(50000) . " CFA\n";  // 500
+// echo calculerFrais(200000) . " CFA\n"; // 2000
+// echo calculerFrais(1000000) . " CFA\n"; // 5000
+
+
+
+// tableau recherche
+
+// $wallets = [
+//     ["nom" => "Oumy", "telephone" => "778122604"],
+//     ["nom" => "Nafi", "telephone" => "778122605"],
+// ];
+
+// // Partie A : boucle manuelle
+// foreach ($wallets as $index => $wallet) {
+//     if ($wallet["telephone"] === "778122605") {
+//         echo "Trouvé à l'index " . $index; // Trouvé à l'index 1
+//     }
+// }
+
+// // Partie B : avec fonctions natives
+// $telephones = array_column($wallets, "telephone");
+// $index = array_search("778122605", $telephones);
+// echo "Trouvé à l'index " . $index; // Trouvé à l'index 1
+
+
+// $etudiants = [
+//     ["nom" => "oumy" ,"note" => 19],
+//     ["nom" => "nafi" ,"note" => 18],
+//     ["nom" => "Bamba" ,"note" => 16]
+
+// ];
+
+// function afficherEtudiants(array $etudiants) : void 
+// {
+//     foreach($etudiants as $etudiant)
+//         {
+//         if($etudiant["note"] >= 16) $mention = "tres bien ";
+//         else if($etudiant["note"] >= 14) $mention = "bien";
+//         else if($etudiant["note"] >= 10) $mention = "passable";
+//         else $mention = "insuffisant";
+
+//         echo "nom" .$etudiant["nom"] . "\n";
+//     echo "note" .$etudiant["note"] . "\n";
+//     echo "mention" .$mention . "\n";
+//     }
+    
+
+// }
+
+// afficherEtudiants($etudiants);
+
+// function numeroValide(string $numero) : bool{
+
+//     if(strlen($numero)!=9) return false;
+//     if(!ctype_digit($numero)) return false;
+//     $prefix = ["77","78","75"];
+//     $debut = substr($numero,0,2);
+//     return in_array($debut,$prefix);
+
+// }
+
+// var_dump(numeroValide("778122604"));
+// var_dump(numeroValide("718122604")); 
+
+$etudiants = [
+    ["nom" => "oumy", "email" => "ppp@h","note" => 19],
+    ["nom" => "nafi", "email" => "zzz","note" => 19],
+    ["nom" => "raky", "email" => "ddd","note" => 29]
+
+
+];
+
+function validerEtudiant(array  $etudiant) : ?string {
+
+    if($etudiant["nom"] === "") return "nom obligatoire";
+
+    if(strpos($etudiant["email"],"@") === false) return "email invalide";
+
+    if($etudiant["note"] <0 || $etudiant["note"]>20) return "note entre 00 et 20";
+
+
+    return null;
+}
+
+foreach ($etudiants as $etudiant) {
+    $erreur = validerEtudiant($etudiant);
+    if ($erreur !== null) {
+        echo "Erreur pour " . $etudiant["nom"] . " : " . $erreur . "\n";
+    } else {
+        echo $etudiant["nom"] . " est valide !\n";
+    }
+}
+
+
+?>
